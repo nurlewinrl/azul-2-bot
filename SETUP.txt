@@ -1,0 +1,172 @@
+═══════════════════════════════════════════════════════════════
+  🤖 DISCORD BOT - SCHNELLSTART-ANLEITUNG
+═══════════════════════════════════════════════════════════════
+
+📋 SCHRITT 1: BOT ERSTELLEN
+────────────────────────────────────────────────────────────────
+1. Gehe zu: https://discord.com/developers/applications
+2. Klicke auf "New Application"
+3. Gib deinem Bot einen Namen
+4. Gehe zu "Bot" im linken Menü
+5. Klicke auf "Add Bot"
+6. Kopiere den Token (unter "Token" → "Copy")
+
+⚠️ WICHTIG: Aktiviere unter "Privileged Gateway Intents":
+   ✅ Presence Intent
+   ✅ Server Members Intent
+   ✅ Message Content Intent
+
+📋 SCHRITT 2: BOT EINLADEN
+────────────────────────────────────────────────────────────────
+1. Gehe zu "OAuth2" → "URL Generator"
+2. Wähle "bot" und "applications.commands"
+3. Wähle "Administrator" bei Berechtigungen
+4. Kopiere die URL und öffne sie im Browser
+5. Wähle deinen Server und autorisiere
+
+📋 SCHRITT 3: BOT KONFIGURIEREN
+────────────────────────────────────────────────────────────────
+1. Öffne die Datei "config.json"
+2. Ersetze "DEIN_BOT_TOKEN_HIER" mit deinem kopierten Token
+3. Speichere die Datei
+
+Beispiel:
+{
+    "token": "MTIzNDU2Nzg5MDEyMzQ1Njc4.ABCDEF.xyz123...",
+    "prefix": "!",
+    "owner_id": null
+}
+
+📋 SCHRITT 4: DEPENDENCIES INSTALLIEREN
+────────────────────────────────────────────────────────────────
+Öffne ein Terminal/Kommandozeile im Bot-Ordner und führe aus:
+
+Windows:
+    pip install -r requirements.txt
+
+Linux/Mac:
+    pip3 install -r requirements.txt
+
+📋 SCHRITT 5: BOT STARTEN
+────────────────────────────────────────────────────────────────
+Windows:
+    Doppelklick auf "start.bat"
+    ODER im Terminal: python bot.py
+
+Linux/Mac:
+    Im Terminal: ./start.sh
+    ODER: python3 bot.py
+
+✅ Wenn alles funktioniert, siehst du:
+    🤖 Bot ist online als [Dein Bot Name]
+    📊 In X Servern
+    ──────────────────────────────────
+
+📋 SCHRITT 6: BOT EINRICHTEN (auf deinem Server)
+────────────────────────────────────────────────────────────────
+Nutze diese Befehle in deinem Discord Server:
+
+1. Welcome/Goodbye einrichten:
+   !setwelcome #willkommen
+   !setgoodbye #tschüss
+   !setautorole @Member
+
+2. Automod aktivieren:
+   !automod toggle
+   !automod antispam true
+   !automod antiinvite true
+
+3. Reaction Roles erstellen:
+   !reactionrole create #rollen MESSAGE_ID 🎮 @Gamer
+
+4. Hilfe anzeigen:
+   !help
+
+═══════════════════════════════════════════════════════════════
+  📚 ALLE BEFEHLE
+═══════════════════════════════════════════════════════════════
+
+MODERATION (Moderator+):
+  !ban @user [Grund]        - User bannen
+  !kick @user [Grund]       - User kicken
+  !timeout @user Zeit Einheit [Grund]
+  !warn @user [Grund]       - User warnen (per DM)
+  !warnings [@user]         - Warnungen anzeigen
+  !clear [Anzahl]           - Nachrichten löschen
+  !purge @user [Anzahl]     - User-Nachrichten löschen
+
+ADMIN (Administrator):
+  !config                   - Server-Config anzeigen
+  !setwelcome [#channel]    - Welcome-Channel setzen
+  !setgoodbye [#channel]    - Goodbye-Channel setzen
+  !setwelcomemsg [Text]     - Eigene Welcome-Nachricht (Platzhalter: {user}, {username}, {server}, {count})
+  !setgoodbyemsg [Text]     - Eigene Goodbye-Nachricht (Platzhalter: {username}, {server}, {count})
+  !testwelcome              - Welcome-Nachricht testen
+  !testgoodbye              - Goodbye-Nachricht testen
+  !setautorole @rolle       - Auto-Rolle setzen
+  !slowmode [Sekunden]      - Slowmode setzen
+  !lock [#channel]          - Channel sperren
+  !unlock [#channel]        - Channel entsperren
+  !announce #channel Text   - Ankündigung
+
+AUTOMOD (Administrator):
+  !automod                  - Config anzeigen
+  !automod toggle           - Ein/Aus
+  !automod antispam true/false
+  !automod antilinks true/false
+  !automod antiinvite true/false
+  !automod blacklist add/remove/list [Wort]
+
+REACTION ROLES (Administrator):
+  !reactionrole create #channel MessageID Emoji @Rolle
+  !reactionrole remove MessageID [Emoji]
+  !reactionrole list
+
+REMINDERS:
+  !reminder set Zeit Einheit Text
+  !reminder list
+  !reminder delete ID
+  !weeklyreminder set Tag Zeit Text
+
+FUN (Admin für poll/timer/giveaway):
+  !poll Frage | Option1 | Option2
+  !timer Sekunden [Text]
+  !suggest Text
+  !giveaway Dauer Gewinner Preis
+  !8ball Frage
+
+UTILITY:
+  !help [Kategorie]         - Hilfe
+  !ping                     - Latenz
+  !info                     - Bot-Info
+  !serverinfo               - Server-Info
+  !userinfo [@user]         - User-Info
+  !avatar [@user]           - Avatar
+
+═══════════════════════════════════════════════════════════════
+  ❓ PROBLEME?
+═══════════════════════════════════════════════════════════════
+
+Bot startet nicht?
+  ✓ Prüfe ob der Token korrekt in config.json ist
+  ✓ Stelle sicher, dass Python 3.8+ installiert ist
+  ✓ Installiere Dependencies: pip install -r requirements.txt
+
+Bot reagiert nicht auf Befehle?
+  ✓ Prüfe ob Message Content Intent aktiviert ist
+  ✓ Prüfe Bot-Berechtigungen auf dem Server
+  ✓ Stelle sicher dass Bot online ist (grüner Punkt)
+
+Reaction Roles funktionieren nicht?
+  ✓ Bot-Rolle muss höher sein als zu vergebende Rollen
+  ✓ Bot braucht "Rollen verwalten" Berechtigung
+  ✓ Prüfe ob Message ID korrekt ist
+
+═══════════════════════════════════════════════════════════════
+  📖 WEITERE INFORMATIONEN
+═══════════════════════════════════════════════════════════════
+
+Für ausführliche Dokumentation siehe README.md
+
+Viel Erfolg mit deinem Bot! 🎉
+

@@ -1,0 +1,111 @@
+═══════════════════════════════════════════════════════════════
+  🔄 CHANGELOG - Bot Updates
+═══════════════════════════════════════════════════════════════
+
+📅 Version 1.1 - User-Mentions & Benutzerdefinierte Nachrichten
+────────────────────────────────────────────────────────────────
+
+✨ NEUE FEATURES:
+
+1. 🎯 User-Mentions bei Welcome/Goodbye
+   - User werden jetzt automatisch bei Welcome-Nachrichten markiert
+   - User erhalten eine Benachrichtigung wenn sie joinen
+   - Goodbye-Nachrichten zeigen den Username prominent an
+
+2. 📝 Benutzerdefinierte Nachrichten
+   - Erstelle eigene Welcome-Nachrichten mit !setwelcomemsg
+   - Erstelle eigene Goodbye-Nachrichten mit !setgoodbyemsg
+   - Nutze Platzhalter für dynamische Inhalte
+
+3. 🧩 Neue Platzhalter:
+   Welcome-Nachrichten:
+   - {user}     → Markiert den User (@username)
+   - {username} → Nur der Username
+   - {server}   → Servername
+   - {count}    → Aktuelle Member-Anzahl
+   
+   Goodbye-Nachrichten:
+   - {username} → Username des Users der gegangen ist
+   - {server}   → Servername
+   - {count}    → Verbleibende Member-Anzahl
+
+4. 🧪 Test-Befehle
+   - !testwelcome - Teste deine Welcome-Nachricht
+   - !testgoodbye - Teste deine Goodbye-Nachricht
+
+═══════════════════════════════════════════════════════════════
+  📖 BEISPIELE
+═══════════════════════════════════════════════════════════════
+
+BEISPIEL 1 - Standard Welcome mit Mention:
+```
+Channel: #willkommen
+Nachricht: 🎉 @NewUser
+Embed: [Standard Welcome-Embed mit Avatar und Info]
+```
+
+BEISPIEL 2 - Eigene Welcome-Nachricht:
+```
+!setwelcomemsg Hey {user}! 🎉 Willkommen auf **{server}**! Du bist unser {count}. Member!
+
+Resultat wenn User "MaxMustermann" joint:
+"🎉 @MaxMustermann
+Hey @MaxMustermann! 🎉 Willkommen auf **Mein Server**! Du bist unser 42. Member!"
+```
+
+BEISPIEL 3 - Eigene Goodbye-Nachricht:
+```
+!setgoodbyemsg Tschüss **{username}**! 👋 Schade, dass du {server} verlässt. Wir sind jetzt noch {count} Members.
+
+Resultat wenn User "MaxMustermann" den Server verlässt:
+"👋 Tschüss **MaxMustermann**! 👋 Schade, dass du Mein Server verlässt. Wir sind jetzt noch 41 Members."
+```
+
+BEISPIEL 4 - Zurück zur Standard-Nachricht:
+```
+!setwelcomemsg
+→ Benutzerdefinierte Nachricht entfernt, nutzt wieder Standard-Embed
+```
+
+═══════════════════════════════════════════════════════════════
+  🔧 SETUP FÜR NEUE FEATURES
+═══════════════════════════════════════════════════════════════
+
+1. Welcome-Channel setzen (falls noch nicht gemacht):
+   !setwelcome #willkommen
+
+2. Optional: Eigene Welcome-Nachricht erstellen:
+   !setwelcomemsg Willkommen {user} auf {server}! 🎉
+
+3. Teste die Nachricht:
+   !testwelcome
+
+4. Für Goodbye dasselbe:
+   !setgoodbye #tschüss
+   !setgoodbyemsg {username} hat den Server verlassen 👋
+   !testgoodbye
+
+═══════════════════════════════════════════════════════════════
+  ⚡ VERBESSERUNGEN
+═══════════════════════════════════════════════════════════════
+
+✅ User werden jetzt bei Welcome automatisch gepingt
+✅ Flexiblere Nachrichtengestaltung möglich
+✅ Platzhalter für dynamische Inhalte
+✅ Test-Befehle für einfaches Testen
+✅ Beide Modi: Standard-Embed oder eigene Nachricht
+
+═══════════════════════════════════════════════════════════════
+  📝 NEUE BEFEHLE
+═══════════════════════════════════════════════════════════════
+
+!setwelcomemsg [Text]  - Setzt eigene Welcome-Nachricht
+!setgoodbyemsg [Text]  - Setzt eigene Goodbye-Nachricht
+!testwelcome           - Testet Welcome-Nachricht
+!testgoodbye           - Testet Goodbye-Nachricht
+
+(Ohne [Text] wird die benutzerdefinierte Nachricht entfernt)
+
+═══════════════════════════════════════════════════════════════
+
+Viel Spaß mit den neuen Features! 🚀
